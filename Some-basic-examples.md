@@ -305,7 +305,7 @@ object(TelegramBot\Api\Types\CallbackQuery)#56 (7) {
   ["chatInstance":protected]=>
   string(20) "-1234567890123456789"
   ["data":protected]=>
-  string(11) "neueartikel"
+  string(11) "option1"
   ["gameShortName":protected]=>
   NULL
 }
