@@ -108,6 +108,44 @@ $bot->callbackQuery(function ($message) use ($bot) {
 });
 ```
 
+## Debug and get variables
+Sometimes if you are stuck with this library dumping some variables helps bringing some light into the darkness :smile: So with the following snipped you get the raw body the Telegram API sends after someone e.g. clicked on an inline button
+
+```php
+# This function is called if someone clicks on an inline button
+$bot->callbackQuery(function ($message) use ($bot) {
+	$rawBody = $bot->getRawBody();
+	$bot->sendMessage(
+		$message->getFrom()->getId(),
+		$rawBody
+	);
+}
+```
+
+The answer looks like this:
+
+```json
+{"update_id":27417224,
+"callback_query":{"id":"987654321098765432","from":{"id":45645645,"is_bot":false,"first_name":"ME","username":"me","language_code":"de"},"message":{"message_id":924,"from":{"id":1231231231,"is_bot":true,"first_name":"someones","username":"someones_bot"},"chat":{"id":45645645,"first_name":"ME","username":"me","type":"private"},"date":1594544189,"text":"How can I help you?","reply_markup":{"inline_keyboard":[[{"text":"Option 1","callback_data":"option1"},{"text":"Option 2","callback_data":"option2"},{"text":"Option 3","callback_data":"option3"}]]}},"chat_instance":"-1234567890123456789","data":"option1"}}
+```
+
+Another way to dump some object or array can be the following:
+
+```php
+# This function is called if someone clicks on an inline button
+$bot->callbackQuery(function ($message) use ($bot) {
+	ob_start();
+	var_dump($message);
+	$result = ob_get_contents();
+	ob_flush();
+
+	$bot->sendMessage(
+		$message->getFrom()->getId(),
+		$result
+	);
+}
+```
+
 I will extend this Wiki as soon as I've figured out some more examples.
 
 Stay tuned or collaborate if you want to!
