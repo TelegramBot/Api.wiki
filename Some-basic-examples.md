@@ -109,7 +109,7 @@ $bot->callbackQuery(function ($message) use ($bot) {
 ```
 
 ## Debug and get variables
-Sometimes if you are stuck with this library dumping some variables helps bringing some light into the darkness :smile: So with the following snipped you get the raw body the Telegram API sends after someone e.g. clicked on an inline button
+Sometimes if you are stuck with this library dumping some variables helps bringing some light into the darkness :smile: So with the following snipped you get the raw body the Telegram API sends after someone e.g. clicked on an inline button:
 
 ```php
 # This function is called if someone clicks on an inline button
@@ -143,6 +143,171 @@ $bot->callbackQuery(function ($message) use ($bot) {
 		$message->getFrom()->getId(),
 		$result
 	);
+}
+```
+
+This results in the following:
+
+```
+object(TelegramBot\Api\Types\CallbackQuery)#56 (7) {
+  ["id":protected]=>
+  string(18) "987654321098765432"
+  ["from":protected]=>
+  object(TelegramBot\Api\Types\User)#57 (6) {
+    ["id":protected]=>
+    int(45645645)
+    ["firstName":protected]=>
+    string(9) "ME"
+    ["lastName":protected]=>
+    NULL
+    ["username":protected]=>
+    string(9) "me"
+    ["languageCode":protected]=>
+    string(2) "de"
+    ["isBot":protected]=>
+    bool(false)
+  }
+  ["message":protected]=>
+  object(TelegramBot\Api\Types\Message)#58 (45) {
+    ["messageId":protected]=>
+    int(924)
+    ["from":protected]=>
+    object(TelegramBot\Api\Types\User)#59 (6) {
+      ["id":protected]=>
+      int(1231231231)
+      ["firstName":protected]=>
+      string(13) "someones"
+      ["lastName":protected]=>
+      NULL
+      ["username":protected]=>
+      string(17) "someones_bot"
+      ["languageCode":protected]=>
+      NULL
+      ["isBot":protected]=>
+      bool(true)
+    }
+    ["date":protected]=>
+    int(1594544189)
+    ["chat":protected]=>
+    object(TelegramBot\Api\Types\Chat)#60 (13) {
+      ["id":protected]=>
+      int(45645645)
+      ["type":protected]=>
+      string(7) "private"
+      ["title":protected]=>
+      NULL
+      ["username":protected]=>
+      string(9) "me"
+      ["firstName":protected]=>
+      string(9) "ME"
+      ["lastName":protected]=>
+      NULL
+      ["allMembersAreAdministrators":protected]=>
+      NULL
+      ["photo":protected]=>
+      NULL
+      ["description":protected]=>
+      NULL
+      ["inviteLink":protected]=>
+      NULL
+      ["pinnedMessage":protected]=>
+      NULL
+      ["stickerSetName":protected]=>
+      NULL
+      ["canSetStickerSet":protected]=>
+      NULL
+    }
+    ["forwardFrom":protected]=>
+    NULL
+    ["forwardFromChat":protected]=>
+    NULL
+    ["forwardFromMessageId":protected]=>
+    NULL
+    ["forwardSignature":protected]=>
+    NULL
+    ["forwardSenderName":protected]=>
+    NULL
+    ["forwardDate":protected]=>
+    NULL
+    ["replyToMessage":protected]=>
+    NULL
+    ["editDate":protected]=>
+    NULL
+    ["mediaGroupId":protected]=>
+    NULL
+    ["authorSignature":protected]=>
+    NULL
+    ["text":protected]=>
+    string(22) "How can I help you?"
+    ["entities":protected]=>
+    NULL
+    ["captionEntities":protected]=>
+    NULL
+    ["audio":protected]=>
+    NULL
+    ["document":protected]=>
+    NULL
+    ["animation":protected]=>
+    NULL
+    ["photo":protected]=>
+    NULL
+    ["sticker":protected]=>
+    NULL
+    ["video":protected]=>
+    NULL
+    ["voice":protected]=>
+    NULL
+    ["caption":protected]=>
+    NULL
+    ["contact":protected]=>
+    NULL
+    ["location":protected]=>
+    NULL
+    ["venue":protected]=>
+    NULL
+    ["poll":protected]=>
+    NULL
+    ["dice":protected]=>
+    NULL
+    ["newChatMembers":protected]=>
+    NULL
+    ["leftChatMember":protected]=>
+    NULL
+    ["newChatTitle":protected]=>
+    NULL
+    ["newChatPhoto":protected]=>
+    NULL
+    ["deleteChatPhoto":protected]=>
+    NULL
+    ["groupChatCreated":protected]=>
+    NULL
+    ["supergroupChatCreated":protected]=>
+    NULL
+    ["channelChatCreated":protected]=>
+    NULL
+    ["migrateToChatId":protected]=>
+    NULL
+    ["migrateFromChatId":protected]=>
+    NULL
+    ["pinnedMessage":protected]=>
+    NULL
+    ["invoice":protected]=>
+    NULL
+    ["successfulPayment":protected]=>
+    NULL
+    ["connectedWebsite":protected]=>
+    NULL
+    ["replyMarkup":protected]=>
+    NULL
+  }
+  ["inlineMessageId":protected]=>
+  NULL
+  ["chatInstance":protected]=>
+  string(20) "-1234567890123456789"
+  ["data":protected]=>
+  string(11) "neueartikel"
+  ["gameShortName":protected]=>
+  NULL
 }
 ```
 
