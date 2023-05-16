@@ -138,11 +138,9 @@ $temp_message = $bot->sendMessage(
 
 And delete it afterwards
 ```php
-$bot->editMessageText(
+$bot->deleteMessage(
 	$temp_message->getChat()->getId(),
 	$temp_message->getMessageId(),
-	"I'm sorry. I found <b>nothing</b>!",
-	"HTML"
 );
 ```
 
